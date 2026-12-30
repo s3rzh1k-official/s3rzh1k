@@ -1,8 +1,5 @@
 Origin: SEOGA
 Label: SEOGA Cydia Repository
-Suite: stable
-Codename: ios
 Version: 1.0
 Architectures: iphoneos-arm
-Components: main
 Description: Packages and tweaks for legacy iOS devices
