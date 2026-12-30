@@ -14,10 +14,16 @@ Website: https://s3rzh1k-official.github.io/s3rzh1k/
 Cydia repository URL:
 `https://s3rzh1k-official.github.io/s3rzh1k/repo/Cydia/`
 
-## CoolBooter
+## CoolBooter 1.6
 
-The homepage links to the official CoolBooter website. This repository does not redistribute the CoolBooter package.
+CoolBooter is maintained in its own official repository: https://coolbooter.com/
+
+To install it, add `https://coolbooter.com/` as a source in Cydia and install CoolBooter from there. The project supports selected 32-bit devices, including iPad 3, on compatible jailbroken iOS versions.
+
+The CoolBooter package is not mirrored in this repository. Use the official source so Cydia can retrieve the authentic package and its dependencies.
+
+**Important:** CoolBooter changes device storage layout. Back up important data before installing; a failed installation can require restoring the device.
 
 ## Packages
 
-Place legally redistributable `.deb` packages in `repo/Cydia/` and regenerate the APT `Packages` index before publishing. The current index is intentionally empty.
+Place only packages that may legally be redistributed in `repo/Cydia/` and regenerate the APT `Packages` index before publishing. The current index is intentionally empty.
