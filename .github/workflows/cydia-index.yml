@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "repo/Cydia/*.deb"
+      - "repo/Cydia/Release"
       - ".github/workflows/cydia-index.yml"
   workflow_dispatch:
 
@@ -36,6 +37,7 @@ jobs:
         run: |
           dpkg-scanpackages --multiversion . /dev/null > Packages
           gzip -9 -c Packages > Packages.gz
+          bzip2 -9 -c Packages > Packages.bz2
           echo "Indexed packages:"
           grep -c '^Package: ' Packages || true
 
@@ -43,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add repo/Cydia/Packages repo/Cydia/Packages.gz
+          git add repo/Cydia/Packages repo/Cydia/Packages.gz repo/Cydia/Packages.bz2
           if git diff --cached --quiet; then
             echo "Package indexes are already up to date."
           else
