@@ -27,3 +27,11 @@ The CoolBooter package is not mirrored in this repository. Use the official sour
 ## Packages
 
 Place only packages that may legally be redistributed in `repo/Cydia/` and regenerate the APT `Packages` index before publishing. The current index is intentionally empty.
+
+## Adding Cydia packages
+
+Upload each redistributable `.deb` file directly into `repo/Cydia/` (not into a subfolder) and commit it to the `main` branch. The GitHub Actions workflow automatically regenerates both `Packages` and `Packages.gz`, commits the updated indexes, and requests a GitHub Pages rebuild.
+
+You can also run **Actions → Update Cydia package index → Run workflow** to rebuild the indexes manually.
+
+After the workflow succeeds and Pages finishes publishing, refresh the source in Cydia/Sileo. Only upload packages you are allowed to redistribute. Do not upload private builds containing secrets or personal data.
